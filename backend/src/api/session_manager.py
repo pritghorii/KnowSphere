@@ -1,11 +1,11 @@
 
 from uuid import uuid4
 
-from sqlalchemy import select, func
-
 from backend.database.connection import SessionLocal
-from backend.src.database.models.models import ChatSession
 from backend.database.schema.conversation_memory import DatabaseConversationMemory
+from sqlalchemy import func, select
+
+from backend.src.database.models.models import ChatSession
 
 
 class SessionManager:

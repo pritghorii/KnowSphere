@@ -4,37 +4,28 @@ import traceback
 from contextlib import asynccontextmanager
 from threading import Lock
 
-from fastapi import (
-    FastAPI,
-    HTTPException,
-    Request,
-    Depends
-)
+from api.admin_routes import router as admin_router
 from api.audit_middleware import AuditMiddleware
 from api.audit_routes import router as audit_router
+from api.auth_routes import router as auth_router
+from backend.database.document_repository import DocumentRepository
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
-from src.pipeline import RAGPipeline
-from src.schemas import RAGResponse
-from src.document_manager import DocumentManager
-
-from backend.src.database.models.models import User
-from backend.database.document_repository import DocumentRepository
-
-from backend.src.auth.dependencies import get_current_user
-
+from backend.src.api.document_routes import router as document_router
 from backend.src.api.schemas import (
     ChatRequest,
-    SessionResponse,
+    HistoryMessage,
     HistoryResponse,
-    HistoryMessage
+    SessionResponse,
 )
-
 from backend.src.api.session_manager import SessionManager
+from backend.src.auth.dependencies import get_current_user
+from backend.src.database.models.models import User
+from src.document_manager import DocumentManager
+from src.pipeline import RAGPipeline
+from src.schemas import RAGResponse
 
-from backend.src.api.document_routes import router as document_router
-from api.auth_routes import router as auth_router
-from api.admin_routes import router as admin_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

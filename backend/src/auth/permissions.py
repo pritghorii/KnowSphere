@@ -1,11 +1,7 @@
 from fastapi import Depends, HTTPException
 
+from backend.src.auth.dependencies import AuthContext, get_auth_context
 from backend.src.database.models.models import User
-
-from backend.src.auth.dependencies import (
-    AuthContext,
-    get_auth_context
-)
 
 
 def require_admin_context(

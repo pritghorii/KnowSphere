@@ -1,6 +1,5 @@
 import math
 import time
-
 from threading import Lock
 
 from fastapi import HTTPException
@@ -9,7 +8,7 @@ from fastapi import HTTPException
 class RateLimiter:
 
     def __init__(self, max_keys: int = 10000):
-        self.entries = {}
+        self.entries: dict[str, tuple[int, float]] = {}
         self.lock = Lock()
         self.max_keys = max_keys
         self.last_cleanup = 0.0

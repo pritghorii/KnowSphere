@@ -1,3 +1,17 @@
+from __future__ import annotations
+
+from datetime import datetime
+from typing import TYPE_CHECKING
+
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from backend.src.database.models.base import Base
+
+if TYPE_CHECKING:
+    from backend.src.database.models.chat.chathistory_model import ChatSession
+
+
 class ChatMessage(Base):
     __tablename__ = "chat_messages"
 

@@ -4,18 +4,17 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from backend.src.database.models.models import User, AuthSession, RefreshToken
-
 from backend.src.auth.security import (
-    hash_password,
-    verify_password,
+    DUMMY_PASSWORD_HASH,
     create_access_token,
     generate_refresh_token,
-    hash_refresh_token,
     get_access_expiry,
     get_refresh_expiry,
-    DUMMY_PASSWORD_HASH
+    hash_password,
+    hash_refresh_token,
+    verify_password,
 )
+from backend.src.database.models.models import AuthSession, RefreshToken, User
 
 
 class DuplicateUserError(Exception):

@@ -1,7 +1,6 @@
+import hashlib
 import os
 import secrets
-import hashlib
-
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 

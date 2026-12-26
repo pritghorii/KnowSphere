@@ -1,3 +1,18 @@
+from __future__ import annotations
+
+from datetime import datetime
+from typing import TYPE_CHECKING
+from uuid import uuid4
+
+from sqlalchemy import DateTime, ForeignKey, Integer, String, UniqueConstraint, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from backend.src.database.models.base import Base
+
+if TYPE_CHECKING:
+    from backend.src.database.models.auth.user_models import User
+
+
 class DocumentRecord(Base):
     __tablename__ = "documents"
 

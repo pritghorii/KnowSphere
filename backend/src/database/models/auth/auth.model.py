@@ -1,14 +1,21 @@
+from __future__ import annotations
+
+from datetime import datetime
+from typing import TYPE_CHECKING
+from uuid import uuid4
+
 from sqlalchemy import (
-    String,
-    Text,
-    Integer,
-    Boolean,
     DateTime,
     ForeignKey,
-    UniqueConstraint,
-    CheckConstraint,
-    func
+    String,
+    func,
 )
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from backend.src.database.models.base import Base
+
+if TYPE_CHECKING:
+    from backend.src.database.models.auth.user.models import User
 
 class AuthSession(Base):
     __tablename__ = "auth_sessions"

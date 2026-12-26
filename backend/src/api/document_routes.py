@@ -1,24 +1,10 @@
 
-from fastapi import (
-    APIRouter,
-    Depends,
-    HTTPException,
-    Request,
-    UploadFile,
-    File
-)
-
-from backend.src.auth.dependencies import get_current_user
-
-from backend.src.database.models.models import User
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 
 from backend.src.api.document_schemas import DocumentResponse
-
-from src.document_manager import (
-    DocumentManager,
-    DuplicateDocumentError
-)
-
+from backend.src.auth.dependencies import get_current_user
+from backend.src.database.models.models import User
+from src.document_manager import DocumentManager, DuplicateDocumentError
 
 router = APIRouter(
     prefix="/api/documents",

@@ -1,14 +1,10 @@
 import argparse
 
+from backend.database.connection import SessionLocal
 from sqlalchemy import select
 
-from backend.database.connection import SessionLocal
+from backend.src.auth.admin_service import acquire_admin_lock, revoke_user_sessions
 from backend.src.database.models.models import User
-
-from backend.src.auth.admin_service import (
-    acquire_admin_lock,
-    revoke_user_sessions
-)
 
 
 def create_first_admin(email: str):

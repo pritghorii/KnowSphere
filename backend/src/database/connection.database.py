@@ -2,11 +2,8 @@
 import os
 
 from dotenv import load_dotenv
-
 from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase
-from sqlalchemy.orm import sessionmaker
-
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 load_dotenv()
 
@@ -38,6 +35,5 @@ class Base(DeclarativeBase):
 
 def init_db():
 
-    from backend.database.models import models
 
     Base.metadata.create_all(bind=engine)

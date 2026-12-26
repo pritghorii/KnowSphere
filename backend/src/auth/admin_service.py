@@ -1,12 +1,11 @@
 from datetime import datetime, timezone
 
 from fastapi import HTTPException
-
-from sqlalchemy import select, update, text
+from sqlalchemy import select, text, update
 from sqlalchemy.orm import Session
 
-from backend.src.database.models.models import User, AuthSession
 from backend.src.auth.dependencies import AuthContext
+from backend.src.database.models.models import AuthSession, User
 
 
 def acquire_admin_lock(db: Session):

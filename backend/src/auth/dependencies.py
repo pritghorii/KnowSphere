@@ -2,26 +2,14 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 
 import jwt
-
-from fastapi import (
-    Depends,
-    HTTPException,
-    Request,
-    status
-)
-
-from fastapi.security import (
-    HTTPBearer,
-    HTTPAuthorizationCredentials
-)
-
+from backend.database.connection import SessionLocal
+from fastapi import Depends, HTTPException, Request, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from backend.database.connection import SessionLocal
-from backend.src.database.models.models import User, AuthSession
 from backend.src.auth.security import decode_access_token
-
+from backend.src.database.models.models import AuthSession, User
 
 security = HTTPBearer(auto_error=False)
 

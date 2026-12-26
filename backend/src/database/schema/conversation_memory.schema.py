@@ -1,13 +1,9 @@
 
+from backend.database.connection import SessionLocal
 from sqlalchemy import select
 
-from backend.database.connection import SessionLocal
 from backend.src.database.models.models import ChatMessage
-
-from src.memory import (
-    ConversationMemory,
-    ConversationTurn
-)
+from src.memory import ConversationMemory, ConversationTurn
 
 
 class DatabaseConversationMemory(ConversationMemory):

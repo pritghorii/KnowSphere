@@ -1,3 +1,20 @@
+from __future__ import annotations
+
+from datetime import datetime
+from typing import TYPE_CHECKING
+from uuid import uuid4
+
+from sqlalchemy import Boolean, CheckConstraint, DateTime, String, Text, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from backend.src.database.models.base import Base
+
+if TYPE_CHECKING:
+    from backend.src.database.models.auth.auth_model import AuthSession
+    from backend.src.database.models.chat.chathistory_model import ChatSession
+    from backend.src.database.models.document.document_model import DocumentRecord
+
+
 class User(Base):
     __tablename__ = "users"
 

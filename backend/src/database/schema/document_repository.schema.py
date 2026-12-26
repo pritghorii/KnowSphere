@@ -1,7 +1,7 @@
 
+from backend.database.connection import SessionLocal
 from sqlalchemy import select
 
-from backend.database.connection import SessionLocal
 from backend.src.database.models.models import DocumentRecord
 
 
