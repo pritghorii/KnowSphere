@@ -1,8 +1,8 @@
 from fastapi import Depends, HTTPException
 
-from database.models import User
+from backend.src.database.models.models import User
 
-from auth.dependencies import (
+from backend.src.auth.dependencies import (
     AuthContext,
     get_auth_context
 )

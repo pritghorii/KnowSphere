@@ -9,7 +9,7 @@ from src.ingestion import load_document
 from src.chunking import split_documents
 from src.pipeline import RAGPipeline
 
-from database.document_repository import DocumentRepository
+from backend.database.document_repository import DocumentRepository
 
 
 class DuplicateDocumentError(Exception):

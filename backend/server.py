@@ -18,21 +18,21 @@ from src.pipeline import RAGPipeline
 from src.schemas import RAGResponse
 from src.document_manager import DocumentManager
 
-from database.models import User
-from database.document_repository import DocumentRepository
+from backend.src.database.models.models import User
+from backend.database.document_repository import DocumentRepository
 
-from auth.dependencies import get_current_user
+from backend.src.auth.dependencies import get_current_user
 
-from api.schemas import (
+from backend.src.api.schemas import (
     ChatRequest,
     SessionResponse,
     HistoryResponse,
     HistoryMessage
 )
 
-from api.session_manager import SessionManager
+from backend.src.api.session_manager import SessionManager
 
-from api.document_routes import router as document_router
+from backend.src.api.document_routes import router as document_router
 from api.auth_routes import router as auth_router
 from api.admin_routes import router as admin_router
 

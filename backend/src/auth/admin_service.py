@@ -5,8 +5,8 @@ from fastapi import HTTPException
 from sqlalchemy import select, update, text
 from sqlalchemy.orm import Session
 
-from database.models import User, AuthSession
-from auth.dependencies import AuthContext
+from backend.src.database.models.models import User, AuthSession
+from backend.src.auth.dependencies import AuthContext
 
 
 def acquire_admin_lock(db: Session):

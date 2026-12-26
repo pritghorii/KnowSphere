@@ -38,6 +38,6 @@ class Base(DeclarativeBase):
 
 def init_db():
 
-    from database import models
+    from backend.database.models import models
 
     Base.metadata.create_all(bind=engine)

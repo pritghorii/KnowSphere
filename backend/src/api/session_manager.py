@@ -3,9 +3,9 @@ from uuid import uuid4
 
 from sqlalchemy import select, func
 
-from database.connection import SessionLocal
-from database.models import ChatSession
-from database.conversation_memory import DatabaseConversationMemory
+from backend.database.connection import SessionLocal
+from backend.src.database.models.models import ChatSession
+from backend.database.schema.conversation_memory import DatabaseConversationMemory
 
 
 class SessionManager:

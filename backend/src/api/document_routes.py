@@ -8,11 +8,11 @@ from fastapi import (
     File
 )
 
-from auth.dependencies import get_current_user
+from backend.src.auth.dependencies import get_current_user
 
-from database.models import User
+from backend.src.database.models.models import User
 
-from api.document_schemas import DocumentResponse
+from backend.src.api.document_schemas import DocumentResponse
 
 from src.document_manager import (
     DocumentManager,

@@ -18,9 +18,9 @@ from fastapi.security import (
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from database.connection import SessionLocal
-from database.models import User, AuthSession
-from auth.security import decode_access_token
+from backend.database.connection import SessionLocal
+from backend.src.database.models.models import User, AuthSession
+from backend.src.auth.security import decode_access_token
 
 
 security = HTTPBearer(auto_error=False)

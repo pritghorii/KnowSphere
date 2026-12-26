@@ -2,10 +2,10 @@ import argparse
 
 from sqlalchemy import select
 
-from database.connection import SessionLocal
-from database.models import User
+from backend.database.connection import SessionLocal
+from backend.src.database.models.models import User
 
-from auth.admin_service import (
+from backend.src.auth.admin_service import (
     acquire_admin_lock,
     revoke_user_sessions
 )

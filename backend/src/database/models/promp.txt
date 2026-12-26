@@ -1,0 +1,1 @@
+analyse models.py and analyse all schema make it in diffrent files in @models 

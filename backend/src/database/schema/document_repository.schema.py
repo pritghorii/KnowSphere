@@ -1,8 +1,8 @@
 
 from sqlalchemy import select
 
-from database.connection import SessionLocal
-from database.models import DocumentRecord
+from backend.database.connection import SessionLocal
+from backend.src.database.models.models import DocumentRecord
 
 
 class DocumentRepository:

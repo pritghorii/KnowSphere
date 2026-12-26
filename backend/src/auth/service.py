@@ -4,9 +4,9 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from database.models import User, AuthSession, RefreshToken
+from backend.src.database.models.models import User, AuthSession, RefreshToken
 
-from auth.security import (
+from backend.src.auth.security import (
     hash_password,
     verify_password,
     create_access_token,

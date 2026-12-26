@@ -3,8 +3,8 @@ from logging.config import fileConfig
 
 from alembic import context
 
-from database.connection import Base, engine
-from database import models
+from backend.database.connection import Base, engine
+from backend.src.database.models import models
 from database.audit_models import AuditLog
 
 config = context.config
