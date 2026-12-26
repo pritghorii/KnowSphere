@@ -139,11 +139,7 @@ class DocumentManager:
                     "source": filename
                 })
 
-            chunks = split_documents(
-                documents,
-                chunk_size=200,
-                chunk_overlap=40
-            )
+            chunks = split_documents(documents)
 
             chunks = [
                 chunk

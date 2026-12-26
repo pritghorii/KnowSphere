@@ -47,6 +47,7 @@ function AuthPage({ onLogin, notice }) {
     <main className="auth-page">
       <section className="auth-card">
         <h1>KnowSphere</h1>
+
         <p className="muted">
           Intelligent Enterprise Knowledge Assistant
         </p>
@@ -161,6 +162,7 @@ function Sources({ sources }) {
           <strong>
             [{source.reference}] {source.file_name}
           </strong>
+
           <p>{source.content}</p>
         </article>
       ))}
@@ -284,7 +286,34 @@ function Workspace({ session, onLogout }) {
     if (!file) return;
 
     return run("Indexing document...", async () => {
+      const allowedExtensions = [
+        "pdf",
+        "txt",
+        "csv",
+        "docx"
+      ];
+
+      const extension = file.name
+        .split(".")
+        .pop()
+        .toLowerCase();
+
+      if (!allowedExtensions.includes(extension)) {
+        throw new Error(
+          "Only PDF, TXT, CSV and DOCX files are supported."
+        );
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+        throw new Error("Maximum file size is 10 MB.");
+      }
+
+      if (file.size === 0) {
+        throw new Error("File cannot be empty.");
+      }
+
       const formData = new FormData();
+
       formData.append("file", file);
 
       const doc = await client.json(
@@ -433,7 +462,6 @@ function Workspace({ session, onLogout }) {
 
   return (
     <div className="workspace">
-
       <aside className="sidebar">
         <h2>KnowSphere</h2>
 
@@ -484,11 +512,16 @@ function Workspace({ session, onLogout }) {
           <input
             ref={fileInput}
             type="file"
+            accept=".pdf,.txt,.csv,.docx"
             disabled={!!busy}
             onChange={e =>
               setFile(e.target.files?.[0] || null)
             }
           />
+
+          <small className="sidebar-hint">
+            PDF, TXT, CSV, DOCX · Max 10 MB
+          </small>
 
           <button
             disabled={!!busy || !file}
@@ -512,6 +545,7 @@ function Workspace({ session, onLogout }) {
             >
               <div className="document-info">
                 <strong>{doc.file_name}</strong>
+
                 <small>
                   {doc.status} · {doc.chunk_count} chunks
                 </small>
@@ -546,16 +580,15 @@ function Workspace({ session, onLogout }) {
       </aside>
 
       <main className="chat-panel">
-
         <header className="chat-header">
           Knowledge Assistant
         </header>
 
         <section className="chat-body">
-
           {!turns.length && (
             <div className="empty-state">
               <h1>Ask your knowledge base</h1>
+
               <p>
                 Upload documents and ask questions about them.
               </p>
@@ -564,7 +597,6 @@ function Workspace({ session, onLogout }) {
 
           {turns.map((turn, index) => (
             <div className="chat-turn" key={index}>
-
               <div className="user-message">
                 {turn.question}
               </div>
@@ -593,16 +625,24 @@ function Workspace({ session, onLogout }) {
           ))}
 
           <div ref={chatEnd} />
-
         </section>
 
         <form className="composer" onSubmit={sendQuestion}>
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
 
-          {error && <p className="error" role="alert">{error}</p>}
+          {notice && (
+            <p className="notice">{notice}</p>
+          )}
 
-          {notice && <p className="notice">{notice}</p>}
-
-          {busy && <p className="muted" role="status">{busy}</p>}
+          {busy && (
+            <p className="muted" role="status">
+              {busy}
+            </p>
+          )}
 
           <div className="composer-row">
             <textarea
@@ -621,9 +661,7 @@ function Workspace({ session, onLogout }) {
               Send
             </button>
           </div>
-
         </form>
-
       </main>
     </div>
   );

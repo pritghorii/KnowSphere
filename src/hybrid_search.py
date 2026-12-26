@@ -28,7 +28,7 @@ class HybridSearchService:
         dense_results = self.retrieval_service.retrieve(
             question,
             top_k=candidate_k,
-            score_threshold=0.35,
+            score_threshold=0.20,
             allowed_document_ids=allowed_document_ids
         )
 

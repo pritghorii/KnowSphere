@@ -1,7 +1,7 @@
-
 from pathlib import Path
 
 from langchain_core.documents import Document
+
 from langchain_community.document_loaders import (
     TextLoader,
     PyPDFLoader,
@@ -26,7 +26,7 @@ def load_document(file_path: str) -> list[Document]:
         loader = PyPDFLoader(file_path)
 
     elif extension == ".csv":
-        loader = CSVLoader(file_path, encoding="utf-8")
+        loader = CSVLoader(file_path)
 
     elif extension == ".docx":
         loader = Docx2txtLoader(file_path)
@@ -45,7 +45,6 @@ def load_document(file_path: str) -> list[Document]:
     return documents
 
 
-
 def load_directory(directory_path: str) -> list[Document]:
 
     directory = Path(directory_path)
@@ -56,7 +55,10 @@ def load_directory(directory_path: str) -> list[Document]:
     all_documents = []
 
     supported_formats = {
-        ".txt", ".pdf", ".csv", ".docx"
+        ".txt",
+        ".pdf",
+        ".csv",
+        ".docx"
     }
 
     for file in sorted(directory.rglob("*")):
