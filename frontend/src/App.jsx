@@ -85,7 +85,7 @@ function AuthPage({ onLogin, notice }) {
               type="password"
               value={password}
               onChange={e => setPassword(e.target.value)}
-              minLength={register ? 15 : 1}
+              minLength={register ? 6 : 1}
               maxLength={128}
               autoComplete={
                 register ? "new-password" : "current-password"
